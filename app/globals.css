@@ -1,26 +1,355 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Design token registration (Tailwind v4) ─── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Dark palette (default) */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border-color);
+  --color-text: var(--text-color);
+  --color-muted: var(--muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Light palette (default — cleaner white design) ─── */
+:root {
+  --background: #FFFFFF;
+  --surface: #FAFAFA;
+  --border-color: #E4E4E7;
+  --text-color: #0A0A0B;
+  --muted: #71717A;
+
+  /* Hero section uses subtle dark overlay for contrast */
+  --hero-bg: #FAFAFA;
+  --hero-surface: #FFFFFF;
+  --hero-border: #E4E4E7;
+  --hero-text: #0A0A0B;
+  --hero-muted: #71717A;
+
+  /* Accent colors - more vibrant and modern */
+  --accent-green: #25D366;
+  --accent-emerald: #10B981;
+  --accent-teal: #14B8A6;
+  --accent-blue: #3B82F6;
+  --accent-violet: #8B5CF6;
+  --accent-pink: #EC4899;
+  --accent-orange: #F97316;
+  --accent-cyan: #06B6D4;
+}
+
+/* ─── Dark palette (toggle mode) ─── */
+:root[data-theme="dark"] {
+  --background: #0A0A0B;
+  --surface: #141416;
+  --border-color: #27272A;
+  --text-color: #FAFAFA;
+  --muted: #A1A1AA;
+
+  /* Hero section in dark mode */
+  --hero-bg: #0A0A0B;
+  --hero-surface: #141416;
+  --hero-border: #27272A;
+  --hero-text: #FAFAFA;
+  --hero-muted: #A1A1AA;
+
+  /* Darker accent colors for better contrast */
+  --accent-green: #22C55E;
+  --accent-emerald: #10B981;
+  --accent-teal: #14B8A6;
+  --accent-blue: #3B82F6;
+  --accent-violet: #8B5CF6;
+  --accent-pink: #EC4899;
+  --accent-orange: #F97316;
+  --accent-cyan: #06B6D4;
+}
+
+/* ─── Base styles ─── */
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-color);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Offset section anchors so floating nav doesn't cover headings */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ─── Hero interactive background ─── */
+.hero-bg {
+  cursor: default;
+}
+
+/* Base grid pattern */
+.hero-grid {
+  background-image: linear-gradient(
+      to right,
+      var(--border-color) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 40%,
+    transparent 80%
+  );
+}
+
+/* Cursor spotlight — radial gradient tracking the pointer */
+.hero-spotlight {
+  background: radial-gradient(
+    500px circle at var(--mx) var(--my),
+    rgba(37, 211, 102, 0.28),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .hero-spotlight {
+  background: radial-gradient(
+    520px circle at var(--mx) var(--my),
+    rgba(37, 211, 102, 0.45),
+    transparent 60%
+  );
+}
+
+/* Grid cells that brighten near the cursor */
+.hero-grid-highlight {
+  background-image: linear-gradient(
+      to right,
+      var(--accent-green) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--accent-green) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.7;
+  mask-image: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    black,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    black,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .hero-grid-highlight {
+  opacity: 1;
+}
+
+/* ─── Aurora orbs — animated background blobs for hero ─── */
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(120px);
+  will-change: transform;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+:root[data-theme='dark'] .aurora-orb {
+  opacity: 0.45;
+}
+
+.aurora-orb-1 {
+  width: 1000px;
+  height: 1000px;
+  top: -400px;
+  left: -300px;
+  background: radial-gradient(
+    circle,
+    rgba(37, 211, 102, 0.5) 0%,
+    rgba(16, 185, 129, 0.3) 50%,
+    transparent 70%
+  );
+  animation: aurora-drift-1 25s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  width: 900px;
+  height: 900px;
+  bottom: -350px;
+  right: -250px;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.4) 0%,
+    rgba(139, 92, 246, 0.25) 50%,
+    transparent 70%
+  );
+  animation: aurora-drift-2 30s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  width: 1200px;
+  height: 1200px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(20, 184, 166, 0.35) 0%,
+    rgba(6, 182, 212, 0.2) 50%,
+    transparent 70%
+  );
+  animation: aurora-drift-3 35s ease-in-out infinite;
+}
+
+@keyframes aurora-drift-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(150px, 100px) scale(1.1) rotate(90deg);
+  }
+  50% {
+    transform: translate(-80px, 180px) scale(0.9) rotate(180deg);
+  }
+  75% {
+    transform: translate(120px, -60px) scale(1.05) rotate(270deg);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate(-180px, -100px) scale(1.15) rotate(120deg);
+  }
+  66% {
+    transform: translate(100px, -150px) scale(0.85) rotate(240deg);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.2) rotate(72deg);
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(0.8) rotate(144deg);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.1) rotate(216deg);
+  }
+  80% {
+    transform: translate(-50%, -50%) scale(0.9) rotate(288deg);
+  }
+}
+
+/* Enhanced hover animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(37, 211, 102, 0.6);
+  }
+}
+
+/* Smooth scroll enhancement */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Hide scrollbar utility (for horizontal scrolling sections) */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar > * {
+  scroll-snap-align: start;
+}
+
+/* Stop animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb {
+    animation: none !important;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Modal animations ─── */
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
